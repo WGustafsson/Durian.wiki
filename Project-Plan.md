@@ -12,7 +12,8 @@ The following research questions will be examined during the project:
 
 ## The Data
 Two major sets of data will be used in this analysis: PacBio and Illumina reads of genomic DNA extracted from the stalk of the durian, and Illumina reads of transcriptome RNA extracted from fruit arils.
-(involved in methionine regeneration)
+
+Both  DNA and RNA data have been trimmed prior to this project.
 
 ### Genomic Data
 Long read WGS data was obtained through sequencing with the PacBio RSII on 52 SMRT cells with genomic data from a SMRTbell library. The library was generated from genomic DNA extracted from the fruit stalk of a durian fruit using Plant DNAzol reagent.
@@ -21,18 +22,26 @@ Short read data was obtained through sequencing with the Illumina HiSeq 2500 at 
 
 ### Transcriptome Data
 
-## Analysis workflow
-Below, each step of the workflow is listed chronologically.
+## Analysis Workflow and Estimated Time
+Below, all steps of the workflow are listed chronologically, along with estimated analysis running times. For a detailed preliminary time plan, see the [Project Time Plan](https://github.com/WGustafsson/Durian/wiki/Project-Time-Plan).
 
 ### Genome Assembly
+The long read WGS data will be assembled using Canu, a whole-genome shotgun assembler designed for long-read sequencing. **Estimated time: 17 hours.**
 
 ### Assembly Correction
+When the genome assembly (which can be done overnight) is done, the Illumina short-read data will be used to correct the long-read assembly using Pilon. This program will align the short reads against the assembly to find and correct inconsistencies. **Estimated time: 30
 
 ### Assembly Quality Assessment
+The quality of both the PacBio long-read assembly and the Illumina short-read data should be evaluated and compared to that of the original authors' assembly. The quality evaluation will be performed using QUAST. If the quality of the assembly is deemed too low, the original results will be used for the remaining steps.
+
+### Transcriptome Assembly
+The transcriptome will be assembled using Trinity. This will later be mapped against the genome in order to **Estimated time: 5.5 hours.**
+
+**Assembly Quality Assessment**
+The quality of the RNA assembly will be assessed and compared in the same way as for the DNA assembly.
 
 ### Structural and Functional Annotation
 
-### Transcriptome Assembly
 
 ### Differential expression analyses
 
