@@ -3,7 +3,7 @@
 ## Project Aim and Research Questions
 The goal of the project is to analyze whole genome sequencing (WGS) and transcriptome data of the tropical fruit durian (_Durio zibethinus_), in order to gain understanding of its genomic structure and the genetic explanation of its characteristic smell. The project will mainly replicate the research workflow performed by Tean Teh _et al._ (2017), who were the first to establish a durian genome assembly which will provide a useful future resource. In their study, they also found that pathways involved with production of sulfurs, ethylene and lipids were upregulated in the durian, as well as a connection between the regulation of the enzymes _MGL_  and _ACS_ which are involved in the production of volatile sulfur compounds and ethylene. These substances can all be linked to the typical smell of the fruit.
 
-This project will only handle a sbubset of teh
+This project will, due to limitations in time and computation power, only handle a subset of the data analyzed in the original study, the part 
 
 ### Research Questions
 The following research questions will be examined during the project:
