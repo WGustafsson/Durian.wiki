@@ -30,7 +30,7 @@ The raw data will be stored in and accessed from an instance in the UPPMAX cloud
 All scripts and code files used during the project will be stored in the repository under `/code/`. They will be labeled by date of creation and their application.
 
 ## Analysis Steps
-Below, all steps of the workflow are listed chronologically (by starting time), along with the software that will be used, its input and output, estimated analysis running times, and on which platform the analysis will be performed (locally or cloud/UPPMAX).
+Below, all steps of the analysis workflow are listed in roughly chronological order, along with the software that will be used, their input and output, estimated analysis running times, and on which platform the analysis will be performed (locally or cloud/UPPMAX).
 
 ### Reads Quality Control and Preprocessing
 All DNA and most RNA data have already been preprocessed (trimmed) prior to this project. On the untrimmed RNA data, **Trimmomatic** will be applied.
