@@ -122,7 +122,7 @@ Here, the most time-demanding step is the structural annotation. It should there
 
 All in all, this section takes less effective time than the previous block, and there should therefore be plenty of time for potential problems, preparation for future steps and evalutation of results.
 
-## Week 5 (Differential expression analysis)
+### Week 5 (Differential expression analysis)
 1. **Read counting with HTSeq**
    * Most time-consuming step.
 2. **Differential expression analysis with DESeq2**
@@ -130,5 +130,5 @@ All in all, this section takes less effective time than the previous block, and 
 
 This week will be fairly light in terms of number of jobs, which should leave time for documentation, evalutation, potential error handling etc.
 
-## Week 6
+### Week 6
 This week has a large amount of allocated work time, and I leave it as "flex-time" in case something needs redoing. Here is also where I will perform potential extra analyses to expand on the original workflow of the study.
