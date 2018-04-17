@@ -25,9 +25,11 @@ Short read data was obtained through sequencing with the Illumina HiSeq 2500 at 
 
 
 ### Data Organization
-The raw data will be stored in and accessed from an instance in the UPPMAX cloud computing system (which is also where the more intensive computations will be performed). Input and output (non-raw) data for each analysis step will be stored in this repository under `/data/`, labeled by date of creation and analysis step.
+The raw data will be stored in and accessed from an instance in the UPPMAX cloud computing system (which is also where the more intensive computations will be performed). Input and output (non-raw) data for each analysis step will be stored in this repository under `/analyses/`, sorted by analysis step.
 
-All scripts and code files used during the project will be stored in the repository under `/code/`. They will be labeled by date of creation and their application.
+All scripts and code files used during the project will be stored in the repository under `/code/`. They too will be sorted by analysis step.
+
+
 
 ## Analysis Steps
 Below, all main steps of the analysis workflow are listed in roughly chronological order, along with the software that will be used, their input and output, estimated analysis running times, and on which platform the analysis will be performed (locally or via the cloud (UPPMAX)).
