@@ -25,7 +25,9 @@ Short read data was obtained through sequencing with the Illumina HiSeq 2500 at 
 
 
 ### Data Organization
-The raw data will be stored in and accessed from an instance in the UPPMAX cloud computing system (which is also where the more intensive computations will be performed). Input and output (non-raw) data for each analysis step will be stored in this repository under `/analyses/`, sorted by analysis step.
+The raw data will be stored in and accessed from an instance in the UPPMAX cloud computing system (which is also where the more intensive computations will be performed). Soft links to these data will be stored (and accessible when loading the repo in the UPPMAX system) in the folder `/data/`. All metadata about the raw data files will be stored under `/data/metadata/`.
+
+Input and output (non-raw) data for each analysis step will be stored in this repository under `/analyses/`, sorted by analysis step.
 
 All scripts and code files used during the project will be stored in the repository under `/code/`. They too will be sorted by analysis step.
 
@@ -102,7 +104,7 @@ Here follows a list of all the necessary steps in the order they will be perform
 7. **Correct assembly using short read alignment with Pilon**
    * Can be started as soon as BWA is done (probably during the next work session).
    * Must convert BWA output from .bam to .sam first.
-8. **Assembly comparison corrected-uncorrected-article
+8. **Assembly comparison corrected-uncorrected-article**
    * Same tools as previous comparison.
    * Sometime during week 2.
 
