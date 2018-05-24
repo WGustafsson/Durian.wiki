@@ -8,7 +8,7 @@ Trimmomatic was run on the RNA reads of sample SRR6050095 since these were not p
 The options used:
 * `PE`
     * Because I have paired-end reads
-* `LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
+* `LEADING:3 TRAILING:3 SLIDING WINDOW:4:15 MINLEN:36`
     * The standard options as suggested in the manual
 
 ### Output
@@ -63,6 +63,68 @@ An assembly evaluation using QUAST was done on the assembly, both before and aft
 ### Output
 Among a lot of statistics files, a useful HTML format report with the summarized quality evaluation of the assembly.
 
+Comparing the stats before and after correction, most paramaters (# misassemblies, misassembled contig length, genome fraction etc) got slightly better, but were still alarmingly bad. This was confirmed by looking at the alignment of the corrected assembly to the reference: most of the alignment was misassembled, and the pieces that were correct were few and far in between. After seeing this, I made the decision to use the reference assembly for the rest of the project, rather than the one I made myself.
 
+## RNA Mapping
+Next, it was time to map the RNA reads to the genome assembly. This was done once for each pair (forward and revers) of reads for each sample, and once with all reads at once, using TopHat.
+
+### Output
+Primarily an alignment file per run with the name `accepted_hits.bam".
+
+## Transcriptome Assembly
+The alignment of all reads to the genome was used to make a transcriptome assembly in Trinity. The options:
+* `--genome_guided_bam /*path-to-alignment*/accepted_hits.bam`
+    * Because I did the assembly using a genome alignment rather than raw RNA reads
+* `--max_memory 24G`
+    * To prevent the job from running out of memory
+* `--genome_guided_max_intron`
+    * A somewhat arbitrary max intron length (set at the standard suggested by the manual as I couldn't find a more reasonable level)
+* `--CPU 4`
+    * To tell the job how many threads to use
+
+### Output
+A `Trinity-GG.fasta` file with the assembled transcriptome.
+
+## Functional Annotation
+I performed a functional annotation pipeline using Maker. I first trained the program using the RNA alignment as transcriptome evidence as well as protein evidence in the form of a FASTA file containing all publicly available _Arabidopsis thaliana_ proteins on NCBI. After this step, I tried to train the built-in gene predictor SNAP to learn from this evidence and find novel genes. This step sadly did not work and I had to proceed with the initial results from Maker.
+
+### Output
+A `<genome>.maker.proteins.fasta` and a `<genome>.maker.transcript.fasta` file containing the annotated proteins and transcripts, respectively.
+
+## Functional Annotation
+I took the FASTA files generated from the structural annotation and fed them into eggNOG-mapper for functional annotation of the predicted genes.
+
+### Output
+The functional annotation from the transcript evidence file generated a tab-separated text file where each annotated gene had information about its most likely match in the eggNOG database.
+
+## Reads counting
+To prepare for differential expression analysis, I performed a reads counting of each sample-separate RNA map output from Tophat. These alignment files were first sorted by name in SAMtools. For the reads counting, I used HTSeq-count with the options:
+* `-f bam`
+    * Because the alignments were in the BAM format
+* `-r name`
+    * To tell the program that the alignment is sorted by name (sorting by position resulted in out of memory errors)
+* `-i ID`
+    * To tell HTSeq the name of the gene ID column (default was "gene_id" which was incorrect in my case)
+* `-s no`
+    * Because my data was not strand-specific
+
+### Output
+A textfile for each sample where each row represented a gene and its (absolute) reads count in the alignment.
+
+## Differential Expression Analysis
+The HTSeq count data was imported into RStudio, and DESeq2 was run to perform a differential expression analysis on the RNA samples coming from the Musang King cultivar, comparing the aril tissue samples against the others.
+
+### Output
+A comma-separated file where each row represented a gene along with its fold change, p-value and other statistics.
+
+## Combining Annotation and Diff.Exp. Results
+To better see which genes that were found to be up- or downregulated, I made a python script to cjoin the output from eggNOG-mapper to that of DESeq2. The DESeq2 output contained more data than the functional annotation (~6000 rows vs ~1500), so this is what I did:
+1. Remove all rows in the DESeq2 output which had a p-value of "NA"
+2. Remove all non-significant rows (p-value > 0.5)
+3. Join the remaining rows with the functional annotation output, keeping the data of rows with the same gene ID
+4. Save the result in a CSV file
+
+### Output
+292 genes remained after these filtering steps.
 
 # Discussion
