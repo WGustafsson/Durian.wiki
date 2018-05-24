@@ -119,8 +119,10 @@ A comma-separated file where each row represented a gene along with its fold cha
 
 ## Combining Annotation and Diff.Exp. Results
 To better see which genes that were found to be up- or downregulated, I made a python script to cjoin the output from eggNOG-mapper to that of DESeq2. The DESeq2 output contained more data than the functional annotation (~6000 rows vs ~1500), so this is what I did:
+
+1. Remove all columns from the tables except gene id, adjusted p-value and fold change from the DESeq2 results, and most likely gene/protein and its stats (ID, e-value, score) from the functional annotation
 1. Remove all rows in the DESeq2 output which had a p-value of "NA"
-2. Remove all non-significant rows (p-value > 0.5)
+2. Remove all non-significant rows (p-value > 0.05)
 3. Join the remaining rows with the functional annotation output, keeping the data of rows with the same gene ID
 4. Save the result in a CSV file
 
