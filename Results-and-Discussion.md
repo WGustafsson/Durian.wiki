@@ -130,3 +130,12 @@ To better see which genes that were found to be up- or downregulated, I made a p
 292 genes remained after these filtering steps (see `code/diff_exp/ann_deseq_genes.csv`).
 
 # Discussion
+Out of the 292 signifcant genes, only 14 were upregulated (positive fold change). Out of these, none could specifically be tied to odor-related pathways, which led me to conclude that the answer to my research question,
+
+> Can it be verified that the pathways that produce the components connected to the durian's characteristic smell are upregulated in the fruit, compared to other parts of the plant?
+
+was "no". This may be due to the fact that I only used a subset of the genomic data, and the part I worked with might not contain any genes relevant to those pathways. It may also simply be due to errors and/or low quality in the RNA reads, transcriptome assembly or annotation.
+
+I did, however, find an interesting theme among eight of the 14 upregulated genes: they all coded for proteins that were somehow related to the processes of the central dogma. Some are ribosomal proteins, other are related to the transcriptions, and some are sorting proteins. This might indicate that the fruit has a general higher expression than other parts of the Durian plant, requiring generally higher levels of proteins related to the expression processes. This could probably be verified, but as it stands I am out of time and can only speculate.
+
+If there was more time, I would dedicate that to optimizing the RNA mapping, transcriptome assembly and annotation, since there were quite a few problems with that workflow. First of all I would take greater care to ensure that the RNA reads I use have sufficient quality, rather than just using all of them. Then I would find a way to properly assess the quality of the transcriptome assembly, with or without reference. I would also make sure that the structural annotatin pipeline in Maker works properly, so that a better result could be obtained from there.
