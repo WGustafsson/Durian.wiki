@@ -127,6 +127,6 @@ To better see which genes that were found to be up- or downregulated, I made a p
 4. Save the result in a CSV file
 
 ### Output
-292 genes remained after these filtering steps.
+292 genes remained after these filtering steps (see `code/diff_exp/ann_deseq_genes.csv`).
 
 # Discussion
